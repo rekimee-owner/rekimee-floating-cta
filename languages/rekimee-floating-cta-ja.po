@@ -1,0 +1,520 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Rekimee Floating CTA 1.0.0\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: rekimee-floating-cta\n"
+
+msgid "%s days"
+msgstr "%s日"
+
+msgid "0 hides it until the browser tab is closed. Changing the text or link shows it again."
+msgstr "0にすると、ブラウザのタブを閉じるまで出しません。文言やリンクを変えると、閉じた人にもまた表示されます。"
+
+msgid "0 means no limit."
+msgstr "0にすると制限しません。"
+
+msgid "0 shows it right away."
+msgstr "0にすると、すぐに表示します。"
+
+msgid "A short tag such as \"Free\"."
+msgstr "「無料」のような短い札です。"
+
+msgid "A/B test"
+msgstr "A/Bテスト"
+
+msgid "Add nofollow"
+msgstr "nofollowを付ける"
+
+msgid "Add sponsored (for ads and affiliate links)"
+msgstr "sponsoredを付ける（広告・アフィリエイトのリンク向け）"
+
+msgid "Administrators only (test)"
+msgstr "管理者にだけ表示（テスト用）"
+
+msgid "Ads and links with UTM parameters"
+msgstr "広告・UTM付きのリンク"
+
+msgid "After closing"
+msgstr "閉じたあと"
+
+msgid "After scrolling (px)"
+msgstr "スクロール量（px）"
+
+msgid "After waiting (seconds)"
+msgstr "待ち時間（秒）"
+
+msgid "Also show it when the mouse leaves the top of the window (PC)"
+msgstr "マウスが画面の上に出たときにも表示する（PC）"
+
+msgid "An earlier time than \"From\" means past midnight."
+msgstr "「開始」より前の時刻にすると、日付をまたぐ設定になります。"
+
+msgid "Anywhere"
+msgstr "すべて"
+
+msgid "Appear at once"
+msgstr "すぐに出す"
+
+msgid "Arrow"
+msgstr "矢印"
+
+msgid "Bold card: thick border, slanted button, offset shadow"
+msgstr "インパクトカード：太い枠、斜めのボタン、ずらした影"
+
+msgid "Both conditions must be met."
+msgstr "スクロール量と待ち時間の両方を満たしたときに表示します。"
+
+msgid "Bottom center"
+msgstr "下中央"
+
+msgid "Bottom left"
+msgstr "左下"
+
+msgid "Bottom right"
+msgstr "右下"
+
+msgid "Button %d"
+msgstr "ボタン%d"
+
+msgid "Button dock: up to three buttons where the thumb rests"
+msgstr "ボタンドック：親指が届く位置にボタンを最大3つ"
+
+msgid "Button link"
+msgstr "ボタンのリンク先"
+
+msgid "Button text"
+msgstr "ボタンの文言"
+
+msgid "Call to action"
+msgstr "お知らせ"
+
+msgid "Card background"
+msgstr "カードの背景"
+
+msgid "Category IDs"
+msgstr "カテゴリーID"
+
+msgid "Change the headline and the main button on posts in certain categories or with certain IDs. The first matching row wins. Empty fields keep the usual text."
+msgstr "特定のカテゴリーや記事IDのページで、見出しとメインボタンを差し替えます。上の行から順に調べ、最初に当てはまった行を使います。空欄の項目は通常の文言のままです。"
+
+msgid "Change the headline for readers who have read most of the page"
+msgstr "ページの大部分を読んだ人には、見出しを変える"
+
+msgid "Chat"
+msgstr "チャット"
+
+msgid "Check mark"
+msgstr "チェック"
+
+msgid "Choose a photo"
+msgstr "写真を選ぶ"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "Close button"
+msgstr "閉じるボタン"
+
+msgid "Colors and size"
+msgstr "色と文字サイズ"
+
+msgid "Consultation card: photo, opening status and two buttons"
+msgstr "相談カード：担当者の写真、受付中の表示、ボタン2つ"
+
+msgid "Countdown"
+msgstr "カウントダウン"
+
+msgid "Decided by the first page of each visit."
+msgstr "訪問の最初のページで判定します。"
+
+msgid "Design"
+msgstr "デザイン"
+
+msgid "Display"
+msgstr "表示"
+
+msgid "Each visitor keeps the same version. Results appear in Google Analytics as the rkfc_click event, split by rkfc_variant."
+msgstr "同じ人には毎回同じ方を見せます。結果はGoogleアナリティクスのrkfc_clickイベントを、rkfc_variantで分けて確認できます。"
+
+msgid "End"
+msgstr "終了日時"
+
+msgid "Everyone"
+msgstr "全員"
+
+msgid "Exit intent"
+msgstr "離脱しそうなとき"
+
+msgid "Extras"
+msgstr "追加の機能"
+
+msgid "Fade in"
+msgstr "ふわっと出す"
+
+msgid "Floating CTA"
+msgstr "フローティングCTA"
+
+msgid "Font size on PC (px)"
+msgstr "PCの文字サイズ（px）"
+
+msgid "Font size on smartphones (px)"
+msgstr "スマホの文字サイズ（px）"
+
+msgid "For example \"Advisers are available now\". A green dot appears during opening hours."
+msgstr "例：「いま返信できます」。受付時間内は緑の点が付きます。"
+
+msgid "For example \"Career adviser\"."
+msgstr "例：「キャリア相談員」"
+
+msgid "For posts. Separate with commas. Leave empty for all categories."
+msgstr "投稿に使います。カンマで区切って入力。空欄ならすべてのカテゴリーに出します。"
+
+msgid "Fri"
+msgstr "金"
+
+msgid "From"
+msgstr "開始"
+
+msgid "Front page"
+msgstr "トップページ"
+
+msgid "Get out of the way"
+msgstr "読む邪魔をしない"
+
+msgid "Google Analytics"
+msgstr "Googleアナリティクス"
+
+msgid "Headline"
+msgstr "見出し"
+
+msgid "Headline (B)"
+msgstr "見出し（B案）"
+
+msgid "Headline near the end"
+msgstr "読み終わり近くの見出し"
+
+msgid "Headline on smartphones"
+msgstr "スマホでの見出し"
+
+msgid "Hide it completely"
+msgstr "すべて隠す"
+
+msgid "Hide on these post IDs"
+msgstr "出さない投稿のID"
+
+msgid "Hide while scrolling down and come back when scrolling up"
+msgstr "下へスクロール中は隠し、上へ戻すとまた出す"
+
+msgid "How it appears"
+msgstr "出し方"
+
+msgid "Icon"
+msgstr "アイコン"
+
+msgid "Label"
+msgstr "ラベル"
+
+msgid "Label and countdown"
+msgstr "ラベルとカウントダウン"
+
+msgid "Leave a small tab that brings it back"
+msgstr "小さなタブを残し、押すと元に戻す"
+
+msgid "Leave empty for no end."
+msgstr "空欄なら終わりなし。"
+
+msgid "Leave empty to hide the status line outside opening hours."
+msgstr "空のときは、受付時間外に一言を出しません。"
+
+msgid "Leave empty to use the same text as PC."
+msgstr "空欄ならPCと同じ文言を使います。"
+
+msgid "Leave empty to use the same text as PC. A shorter text keeps the button on one line."
+msgstr "空のときはPCと同じ文言です。短くすると、ボタンが1行に収まります。"
+
+msgid "Link"
+msgstr "リンク先"
+
+msgid "Lists"
+msgstr "一覧ページ"
+
+msgid "Look"
+msgstr "質感"
+
+msgid "Mail"
+msgstr "メール"
+
+msgid "Main button (bold card)"
+msgstr "メインボタン（インパクトカード）"
+
+msgid "Main button text (B)"
+msgstr "メインボタンの文言（B案）"
+
+msgid "Measurement"
+msgstr "計測"
+
+msgid "Message bubble (for LINE and similar)"
+msgstr "吹き出し（LINEなど）"
+
+msgid "Mon"
+msgstr "月"
+
+msgid "Move the card once, gently, shortly after it appears (skipped for visitors who turn off animations)"
+msgstr "表示の少しあとに一度だけ軽く動かす（動きを減らす設定の人には動かしません）"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Near the end"
+msgstr "読み終わり近く"
+
+msgid "No icon"
+msgstr "アイコンなし"
+
+msgid "Off"
+msgstr "停止"
+
+msgid "On smartphones it always sits at the bottom of the screen."
+msgstr "スマホでは、いつも画面の下に表示します。"
+
+msgid "Only logged-in users"
+msgstr "ログイン中の人だけ"
+
+msgid "Only these category IDs"
+msgstr "このカテゴリーIDだけに出す"
+
+msgid "Only visitors who are not logged in"
+msgstr "ログインしていない人だけ"
+
+msgid "Open in"
+msgstr "開き方"
+
+msgid "Open on"
+msgstr "受付日"
+
+msgid "Open the link in a new tab"
+msgstr "新しいタブで開く"
+
+msgid "Opening hours"
+msgstr "受付時間"
+
+msgid "PC"
+msgstr "PC"
+
+msgid "Per-page messages"
+msgstr "ページごとの出し分け"
+
+msgid "Person and opening hours"
+msgstr "担当者と受付時間"
+
+msgid "Phone"
+msgstr "電話"
+
+msgid "Photo of the person"
+msgstr "担当者の写真"
+
+msgid "Position on PC"
+msgstr "PCでの位置"
+
+msgid "Post IDs"
+msgstr "記事ID"
+
+msgid "Post types"
+msgstr "投稿タイプ"
+
+msgid "Raise this if another element covers the CTA."
+msgstr "ほかの部品の下に隠れてしまうときは、数字を大きくしてください。"
+
+msgid "Read at least (%)"
+msgstr "読んだ割合（%以上）"
+
+msgid "Reading progress"
+msgstr "読了バー"
+
+msgid "Remove"
+msgstr "外す"
+
+msgid "Role"
+msgstr "肩書き"
+
+msgid "Sat"
+msgstr "土"
+
+msgid "Search engines"
+msgstr "検索エンジン"
+
+msgid "Send rkfc_impression, rkfc_click and rkfc_close events when GA4 (gtag or Tag Manager) is on the page"
+msgstr "ページにGA4（gtagまたはタグマネージャー）があれば、rkfc_impression・rkfc_click・rkfc_closeのイベントを送る"
+
+msgid "Separate with commas."
+msgstr "カンマで区切って入力。"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Shadow, main button of the other designs, progress line"
+msgstr "影、ほかのデザインのメインボタン、読了バー"
+
+msgid "Share of visitors who see B (%)"
+msgstr "Bを見せる割合（%）"
+
+msgid "Sharp: thick border and offset shadow"
+msgstr "シャープ：太い枠とずらした影"
+
+msgid "Show a close button"
+msgstr "閉じるボタンを付ける"
+
+msgid "Show a thin line at the top of the page that grows as the reader scrolls"
+msgstr "読み進めると伸びる細い線を、ページの一番上に出す"
+
+msgid "Show on category, tag, search and other list pages"
+msgstr "カテゴリー・タグ・検索結果などの一覧ページにも出す"
+
+msgid "Show on screens 768px and wider"
+msgstr "幅768px以上の画面に出す"
+
+msgid "Show on screens narrower than 768px"
+msgstr "幅768px未満の画面に出す"
+
+msgid "Show on the front page"
+msgstr "トップページにも出す"
+
+msgid "Show the message again"
+msgstr "もう一度表示する"
+
+msgid "Show the time left until the end time set under \"Where it appears\""
+msgstr "「表示する場所」で決めた終了日時までの残り時間を出す"
+
+msgid "Show this button only during opening hours (for phone and chat)"
+msgstr "受付時間内だけこのボタンを出す（電話・チャット向け）"
+
+msgid "Show version B to some visitors"
+msgstr "一部の人にB案を見せる"
+
+msgid "Shown next to the label."
+msgstr "ラベルの横に出ます。"
+
+msgid "Shown next to the photo on the consultation card."
+msgstr "相談カードで写真の横に出ます。"
+
+msgid "Site time zone. Leave empty to start now."
+msgstr "サイトのタイムゾーンで指定。空欄なら今すぐ開始。"
+
+msgid "Slide in"
+msgstr "すべり込ませる"
+
+msgid "Small line"
+msgstr "補足"
+
+msgid "Small nudge"
+msgstr "小さな動き"
+
+msgid "Smartphone"
+msgstr "スマホ"
+
+msgid "Social media"
+msgstr "SNS"
+
+msgid "Soft: rounded corners and a light shadow"
+msgstr "ソフト：角丸とやわらかい影"
+
+msgid "Stacking order (z-index)"
+msgstr "重なり順（z-index）"
+
+msgid "Start"
+msgstr "開始日時"
+
+msgid "Status"
+msgstr "状態"
+
+msgid "Status line"
+msgstr "受付状況の一言"
+
+msgid "Status outside opening hours"
+msgstr "受付時間外の一言"
+
+msgid "Stay closed for (days)"
+msgstr "閉じたあと出さない日数"
+
+msgid "Sun"
+msgstr "日"
+
+msgid "Text"
+msgstr "文字色"
+
+msgid "Text and border"
+msgstr "文字と枠"
+
+msgid "Text before the countdown"
+msgstr "カウントダウンの前の文言"
+
+msgid "Text on each color is set to white or the text color automatically, whichever is easier to read."
+msgstr "それぞれの色の上の文字は、白と文字色のうち読みやすいほうを自動で選びます。"
+
+msgid "Text on smartphones"
+msgstr "スマホでの文言"
+
+msgid "The button dock shows the buttons only, without the headline."
+msgstr "ボタンドックは見出しを出さず、ボタンだけを並べます。"
+
+msgid "The main button. Leave the text of buttons 2 and 3 empty to hide them."
+msgstr "いちばん押してほしいボタンです。ボタン2と3は、文言を空にすると表示されません。"
+
+msgid "The photo and status appear on the consultation card. Opening hours also control buttons marked as opening hours only."
+msgstr "写真と受付状況は相談カードに出ます。受付時間は「受付時間内だけ」にしたボタンの表示にも使います。"
+
+msgid "Thu"
+msgstr "木"
+
+msgid "Times per visitor per day"
+msgstr "1人1日あたりの表示回数"
+
+msgid "Tue"
+msgstr "火"
+
+msgid "Until"
+msgstr "終了"
+
+msgid "Up to three lines."
+msgstr "3行までにしてください。"
+
+msgid "Use opening hours (site time zone)"
+msgstr "受付時間を使う（サイトのタイムゾーン）"
+
+msgid "Use this photo"
+msgstr "この写真を使う"
+
+msgid "Used by the consultation card. A square photo of a real member of staff works best."
+msgstr "相談カードで使います。実際の担当者の、正方形の写真がいちばん効果的です。"
+
+msgid "Visible to administrators only"
+msgstr "管理者にだけ表示中"
+
+msgid "Visitors"
+msgstr "見せる相手"
+
+msgid "Visitors who came from"
+msgstr "表示する人の流入元"
+
+msgid "Wed"
+msgstr "水"
+
+msgid "When it appears"
+msgstr "出すタイミング"
+
+msgid "Where it appears"
+msgstr "出すページ"
+
+msgid "http, https, tel: and mailto: links, or a path such as /contact/."
+msgstr "http・https・tel:・mailto: のリンク、または /contact/ のようなサイト内のパス。"
+
+msgid "rel=\"nofollow\""
+msgstr "rel=\"nofollow\""
+
+msgid "rel=\"sponsored\""
+msgstr "rel=\"sponsored\""
+

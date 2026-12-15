@@ -1,0 +1,342 @@
+/* Rekimee Floating CTA. Three layouts (bold, consult, dock) in two skins (brand, soft). */
+
+.rkfc,
+.rkfc-tab {
+	--rkfc-lift: 0px;
+	--rkfc-line: color-mix(in srgb, var(--rkfc-ink, #0b0b0f) 14%, transparent);
+	--rkfc-shade: color-mix(in srgb, var(--rkfc-ink, #0b0b0f) 22%, transparent);
+	--rkfc-wash: color-mix(in srgb, var(--rkfc-ink, #0b0b0f) 7%, transparent);
+	position: fixed;
+	z-index: var(--rkfc-z, 9999);
+	box-sizing: border-box;
+	color: var(--rkfc-ink, #0b0b0f);
+	line-height: 1.5;
+	text-align: left;
+	-webkit-font-smoothing: antialiased;
+}
+.rkfc {
+	bottom: calc(24px + var(--rkfc-lift));
+	font-size: var(--rkfc-fs-pc, 15px);
+	transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease;
+}
+.rkfc[hidden], .rkfc [hidden], .rkfc-tab[hidden] { display: none !important; }
+.rkfc *, .rkfc *::before, .rkfc *::after { box-sizing: border-box; }
+.rkfc p { margin: 0; padding: 0; }
+.rkfc svg, .rkfc-tab svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+
+/* Position on PC. */
+.rkfc--pc-right { right: 24px; width: min(360px, calc(100vw - 48px)); }
+.rkfc--pc-left { left: 24px; width: min(360px, calc(100vw - 48px)); }
+.rkfc--pc-center { left: 0; right: 0; margin: 0 auto; width: min(400px, calc(100vw - 48px)); }
+
+/* Smartphones (the script adds rkfc--sp, also for phones held sideways). */
+.rkfc.rkfc--sp {
+	left: 10px;
+	right: 10px;
+	bottom: calc(max(10px, env(safe-area-inset-bottom, 0px)) + var(--rkfc-lift));
+	width: auto;
+	max-width: none;
+	margin: 0;
+	font-size: var(--rkfc-fs-sp, 14px);
+}
+.rkfc__sp { display: none; }
+.rkfc--sp .rkfc__pc { display: none; }
+.rkfc--sp .rkfc__sp { display: inline; }
+
+/* Shared parts. */
+.rkfc__card { position: relative; display: flex; flex-direction: column; gap: 12px; }
+.rkfc__head { display: flex; gap: 12px; align-items: flex-start; padding-right: 34px; }
+.rkfc__main { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1 1 auto; }
+.rkfc__body { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1 1 auto; }
+.rkfc__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 0.8em; font-weight: 700; }
+.rkfc__chip {
+	display: inline-block;
+	padding: 1px 10px;
+	background: var(--rkfc-chip, #ffd23f);
+	color: var(--rkfc-on-chip, #0b0b0f);
+	font-weight: 900;
+	letter-spacing: 0.04em;
+}
+.rkfc__chip > span { display: inline-block; }
+.rkfc__headline, .rkfc__btn-label, .rkfc__chip, .rkfc__kicker, .rkfc__who {
+	font-feature-settings: "palt";
+	word-break: auto-phrase;
+	line-break: strict;
+}
+.rkfc__headline { font-size: 1.18em; font-weight: 900; line-height: 1.4; letter-spacing: 0.01em; text-wrap: balance; }
+.rkfc__buttons { display: flex; flex-direction: column; gap: 10px; }
+.rkfc__buttons:empty { display: none; }
+
+.rkfc__btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 48px;
+	padding: 0.6em 1em;
+	font-size: 1em;
+	font-weight: 700;
+	line-height: 1.3;
+	text-align: center;
+	text-decoration: none !important;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+	transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease, background-color 0.15s ease;
+}
+.rkfc__btn-in { display: inline-flex; align-items: center; justify-content: center; gap: 0.45em; max-width: 100%; }
+.rkfc__btn-label { text-wrap: balance; }
+.rkfc__btn--1 { font-weight: 900; }
+.rkfc__btn--icon-arrow .rkfc__icon { order: 2; }
+.rkfc__btn:focus-visible, .rkfc__close:focus-visible, .rkfc-tab:focus-visible {
+	outline: 3px solid var(--rkfc-ink, #0b0b0f);
+	outline-offset: 3px;
+}
+
+.rkfc__close {
+	position: absolute;
+	top: 0;
+	right: 0;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	color: var(--rkfc-ink, #0b0b0f);
+	cursor: pointer;
+	opacity: 0.75;
+	-webkit-tap-highlight-color: transparent;
+}
+.rkfc__close:hover { opacity: 1; }
+
+.rkfc__count {
+	margin: 0 0 8px !important;
+	padding: 6px 14px !important;
+	background: var(--rkfc-chip, #ffd23f);
+	color: var(--rkfc-on-chip, #0b0b0f);
+	font-size: 0.85em;
+	font-weight: 700;
+	text-align: center;
+}
+.rkfc__count-time {
+	display: inline-block;
+	margin-left: 0.3em;
+	font-family: "Archivo Black", "Arial Black", var(--rkfc-font, inherit), sans-serif;
+	font-weight: 900;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.03em;
+}
+
+.rkfc__badge {
+	position: absolute;
+	left: 0;
+	top: -26px;
+	padding: 2px 8px;
+	font-size: 11px;
+	font-weight: 700;
+	background: var(--rkfc-chip, #ffd23f);
+	color: var(--rkfc-on-chip, #0b0b0f);
+}
+
+/* Brand skin: thick ink borders, hard offset shadows, slanted accents. */
+.rkfc--s-brand .rkfc__card {
+	background: var(--rkfc-surface, #fff);
+	border: 3px solid var(--rkfc-ink, #0b0b0f);
+	box-shadow: 8px 8px 0 var(--rkfc-accent2, #5246f0);
+}
+.rkfc--s-brand .rkfc__chip { border: 2px solid var(--rkfc-ink, #0b0b0f); transform: skewX(-18deg); }
+.rkfc--s-brand .rkfc__chip > span { transform: skewX(18deg); }
+.rkfc--s-brand .rkfc__count { border: 3px solid var(--rkfc-ink, #0b0b0f); }
+.rkfc--s-brand .rkfc__btn {
+	background: var(--rkfc-surface, #fff);
+	color: var(--rkfc-ink, #0b0b0f) !important;
+	border: 3px solid var(--rkfc-ink, #0b0b0f);
+	box-shadow: 4px 4px 0 var(--rkfc-ink, #0b0b0f);
+	transform: skewX(-12deg);
+}
+.rkfc--s-brand .rkfc__btn-in { transform: skewX(12deg); }
+.rkfc--s-brand .rkfc__btn--1 { background: var(--rkfc-accent, #e5188c); color: var(--rkfc-on-accent, #fff) !important; }
+.rkfc--s-brand .rkfc__btn:hover { transform: translate(-2px, -2px) skewX(-12deg); box-shadow: 6px 6px 0 var(--rkfc-ink, #0b0b0f); }
+.rkfc--s-brand .rkfc__btn:active { transform: translate(2px, 2px) skewX(-12deg); box-shadow: 2px 2px 0 var(--rkfc-ink, #0b0b0f); }
+
+/* Soft skin: rounded corners and a quiet shadow, for calmer sites. */
+.rkfc--s-soft .rkfc__card {
+	background: var(--rkfc-surface, #fff);
+	border-radius: 16px;
+	box-shadow: 0 14px 40px var(--rkfc-shade), 0 0 0 1px var(--rkfc-line);
+}
+.rkfc--s-soft .rkfc__chip { border-radius: 999px; }
+.rkfc--s-soft .rkfc__count { border-radius: 10px; }
+.rkfc--s-soft .rkfc__btn {
+	border-radius: 12px;
+	background: transparent;
+	color: var(--rkfc-ink, #0b0b0f) !important;
+	border: 2px solid var(--rkfc-line);
+}
+.rkfc--s-soft .rkfc__btn--1 { background: var(--rkfc-accent2, #5246f0); border-color: var(--rkfc-accent2, #5246f0); color: var(--rkfc-on-accent2, #fff) !important; }
+.rkfc--s-soft .rkfc__btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.rkfc--s-soft .rkfc__btn:active { transform: scale(0.97); }
+
+/* Layout 1: bold. One message and one strong button. */
+.rkfc--t-bold .rkfc__card { padding: 16px 18px 18px; }
+.rkfc--t-bold .rkfc__buttons { padding: 0 4px 0 2px; }
+.rkfc--t-bold.rkfc--sp .rkfc__card { padding: 12px 14px 14px; gap: 10px; }
+.rkfc--t-bold.rkfc--s-brand.rkfc--sp .rkfc__card { box-shadow: 5px 5px 0 var(--rkfc-accent2, #5246f0); }
+.rkfc--t-bold.rkfc--sp .rkfc__buttons { flex-direction: row; }
+.rkfc--t-bold.rkfc--sp .rkfc__btn { flex: 1 1 0; padding-left: 0.5em; padding-right: 0.5em; }
+
+/* Layout 2: consult. A real person, whether they can answer now, and two choices. */
+.rkfc--t-consult .rkfc__card { padding: 16px; }
+.rkfc__face { position: relative; flex: 0 0 auto; width: 56px; height: 56px; }
+.rkfc__avatar {
+	display: block;
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	object-fit: cover;
+	background: var(--rkfc-wash);
+}
+.rkfc--s-brand .rkfc__avatar { border: 3px solid var(--rkfc-ink, #0b0b0f); }
+.rkfc__who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 0.82em; line-height: 1.4; }
+.rkfc__name { font-weight: 900; font-size: 1.1em; }
+.rkfc__role { opacity: 0.75; }
+.rkfc__status { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; flex-basis: 100%; }
+.rkfc__dot { display: none; width: 10px; height: 10px; border-radius: 50%; background: #16a34a; }
+.rkfc__face .rkfc__dot { position: absolute; right: 1px; bottom: 1px; width: 14px; height: 14px; border: 3px solid var(--rkfc-surface, #fff); }
+.rkfc.is-live .rkfc__dot { display: block; animation: rkfc-pulse 2s ease-out infinite; }
+.rkfc.is-live .rkfc__status .rkfc__dot { display: inline-block; }
+.rkfc.is-live .rkfc__status { color: #15803d; }
+.rkfc--t-consult .rkfc__buttons { flex-direction: row; flex-wrap: wrap; }
+.rkfc--t-consult .rkfc__btn { flex: 1 1 140px; }
+.rkfc--t-consult .rkfc__btn--1 { flex-basis: 100%; }
+.rkfc--t-consult.rkfc--sp { left: 0; right: 0; bottom: var(--rkfc-lift); }
+.rkfc--t-consult.rkfc--sp .rkfc__card {
+	padding: 12px 14px max(16px, env(safe-area-inset-bottom, 0px));
+	gap: 10px;
+	box-shadow: 0 -8px 24px var(--rkfc-shade);
+}
+.rkfc--t-consult.rkfc--s-brand.rkfc--sp .rkfc__card { border-width: 3px 0 0; }
+.rkfc--t-consult.rkfc--s-soft.rkfc--sp .rkfc__card { border-radius: 18px 18px 0 0; }
+.rkfc--t-consult.rkfc--sp .rkfc__face, .rkfc--t-consult.rkfc--sp .rkfc__avatar { width: 48px; height: 48px; }
+.rkfc--t-consult.rkfc--sp .rkfc__btn--1 { flex-basis: 0; flex-grow: 1.4; }
+.rkfc--t-consult.rkfc--sp .rkfc__btn { flex-basis: 0; padding-left: 0.4em; padding-right: 0.4em; }
+.rkfc--t-consult.rkfc--sp .rkfc__buttons { flex-wrap: nowrap; }
+.rkfc--t-consult.rkfc--sp .rkfc__count { margin: 0 !important; border-width: 3px 0 0; border-radius: 0; }
+
+/* Layout 3: dock. Buttons only, where the thumb rests; the close button is part of the bar. */
+.rkfc--t-dock { width: max-content; max-width: calc(100vw - 48px); }
+.rkfc--t-dock.rkfc--pc-center { width: max-content; }
+.rkfc--t-dock .rkfc__card { flex-direction: row; align-items: stretch; gap: 6px; padding: 6px; }
+.rkfc--t-dock .rkfc__buttons { flex-direction: row; gap: 6px; }
+.rkfc--t-dock .rkfc__btn { white-space: nowrap; padding: 0.55em 1em; }
+.rkfc--t-dock .rkfc__btn--1 { order: 9; }
+.rkfc--t-dock .rkfc__close { position: static; order: 10; width: 44px; height: auto; min-height: 44px; flex: 0 0 44px; }
+.rkfc--t-dock .rkfc__count { display: table; margin: 0 0 -3px 14px !important; padding: 4px 12px !important; position: relative; z-index: 1; font-size: 0.8em; }
+.rkfc--t-dock.rkfc--pc-right .rkfc__count { margin-left: auto !important; margin-right: 14px !important; }
+.rkfc--t-dock.rkfc--s-brand .rkfc__btn:not(.rkfc__btn--1) { border-color: transparent; box-shadow: none; transform: none; }
+.rkfc--t-dock.rkfc--s-brand .rkfc__btn:not(.rkfc__btn--1) .rkfc__btn-in { transform: none; }
+.rkfc--t-dock.rkfc--s-brand .rkfc__btn:not(.rkfc__btn--1):hover { background: var(--rkfc-wash); transform: none; }
+.rkfc--t-dock.rkfc--s-brand .rkfc__btn--1 { margin: 0 6px 4px 4px; }
+.rkfc--t-dock.rkfc--s-soft .rkfc__card { border-radius: 999px; }
+.rkfc--t-dock.rkfc--s-soft .rkfc__btn { border-radius: 999px; border-color: transparent; }
+.rkfc--t-dock.rkfc--s-soft .rkfc__btn:not(.rkfc__btn--1):hover { background: var(--rkfc-wash); }
+.rkfc--t-dock.rkfc--s-soft .rkfc__count { border-radius: 10px 10px 0 0; }
+.rkfc--t-dock.rkfc--s-brand .rkfc__count { border-bottom: 0; }
+
+.rkfc--t-dock.rkfc--sp { left: 0; right: 0; bottom: var(--rkfc-lift); width: auto; max-width: none; }
+.rkfc--t-dock.rkfc--sp .rkfc__card {
+	gap: 6px;
+	padding: 8px 8px max(12px, env(safe-area-inset-bottom, 0px));
+	box-shadow: 0 -8px 24px var(--rkfc-shade);
+	border-radius: 0;
+}
+.rkfc--t-dock.rkfc--s-brand.rkfc--sp .rkfc__card { border-width: 3px 0 0; }
+.rkfc--t-dock.rkfc--sp .rkfc__buttons { flex: 1 1 auto; gap: 6px; }
+.rkfc--t-dock.rkfc--sp .rkfc__btn { flex: 1 1 0; min-width: 0; min-height: 52px; padding: 4px 2px; font-size: max(12px, 0.86em); white-space: normal; }
+.rkfc--t-dock.rkfc--sp .rkfc__btn:not(.rkfc__btn--1) .rkfc__btn-in { flex-direction: column; gap: 2px; }
+.rkfc--t-dock.rkfc--sp .rkfc__btn:not(.rkfc__btn--1) { border: 2px solid var(--rkfc-line) !important; border-radius: 0; }
+.rkfc--t-dock.rkfc--s-soft.rkfc--sp .rkfc__btn:not(.rkfc__btn--1) { border-radius: 12px; }
+.rkfc--t-dock.rkfc--sp .rkfc__btn--1 { flex-grow: 1.7; font-size: max(13px, 0.95em); margin: 0 4px 4px 2px; }
+.rkfc--t-dock.rkfc--s-soft.rkfc--sp .rkfc__btn--1 { margin: 0; border-radius: 12px; }
+.rkfc--t-dock.rkfc--sp .rkfc__close { flex-basis: 36px; width: 36px; }
+.rkfc--t-dock.rkfc--sp .rkfc__count { display: block; margin: 0 !important; padding: 5px 12px !important; border-width: 3px 0 0 !important; border-radius: 0 !important; }
+
+/* Tab that brings the message back after it is closed. */
+.rkfc-tab {
+	bottom: calc(24px + var(--rkfc-lift));
+	right: 24px;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	max-width: 220px;
+	margin: 0;
+	padding: 6px 14px 6px 10px;
+	font: inherit;
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1.2;
+	background: var(--rkfc-surface, #fff);
+	cursor: pointer;
+	animation: rkfc-tab-in 0.3s ease;
+}
+.rkfc-tab--pc-left { right: auto; left: 24px; }
+.rkfc-tab--s-brand { border: 3px solid var(--rkfc-ink, #0b0b0f); box-shadow: 4px 4px 0 var(--rkfc-accent2, #5246f0); }
+.rkfc-tab--s-soft { border: 0; border-radius: 999px; box-shadow: 0 8px 24px var(--rkfc-shade), 0 0 0 1px var(--rkfc-line); }
+.rkfc-tab .rkfc__avatar { width: 32px; height: 32px; border-width: 2px; }
+.rkfc-tab__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rkfc-tab.rkfc--sp { right: 10px; left: auto; bottom: calc(max(10px, env(safe-area-inset-bottom, 0px)) + var(--rkfc-lift)); }
+
+/* Appearing, getting out of the way, and one small nudge. */
+.rkfc--anim-slide { transform: translateY(calc(100% + 48px)); }
+.rkfc--anim-fade { opacity: 0; }
+.rkfc.is-shown { transform: none; opacity: 1; }
+.rkfc.is-shown.is-tucked { transform: translateY(calc(100% + 48px)); }
+.rkfc.is-nudge .rkfc__card { animation: rkfc-nudge 0.9s ease; }
+/* Bars that sit on the bottom edge must not lift off it: only the main button moves. */
+.rkfc--sp.rkfc--t-dock.is-nudge .rkfc__card,
+.rkfc--sp.rkfc--t-consult.is-nudge .rkfc__card { animation: none; }
+.rkfc--sp.rkfc--t-dock.is-nudge .rkfc__btn--1,
+.rkfc--sp.rkfc--t-consult.is-nudge .rkfc__btn--1 { animation: rkfc-pop 0.9s ease; }
+
+@keyframes rkfc-nudge {
+	0%, 100% { translate: 0 0; }
+	30% { translate: 0 -6px; }
+	60% { translate: 0 0; }
+	80% { translate: 0 -3px; }
+}
+@keyframes rkfc-pop {
+	0%, 100% { scale: 1; }
+	30% { scale: 1.05; }
+	60% { scale: 1; }
+	80% { scale: 1.025; }
+}
+@keyframes rkfc-pulse {
+	0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.45); }
+	70%, 100% { box-shadow: 0 0 0 8px rgba(22, 163, 74, 0); }
+}
+@keyframes rkfc-tab-in {
+	from { opacity: 0; transform: translateY(8px); }
+	to { opacity: 1; transform: none; }
+}
+
+/* Reading progress line. */
+#rkfc-progress { position: fixed; top: 0; left: 0; right: 0; z-index: var(--rkfc-z, 9999); height: 3px; pointer-events: none; }
+#rkfc-progress[hidden] { display: none; }
+#rkfc-progress > span { display: block; height: 100%; background: var(--rkfc-accent2, #5246f0); transform: scaleX(0); transform-origin: 0 50%; }
+.admin-bar #rkfc-progress { top: 32px; }
+@media (max-width: 782px) {
+	.admin-bar #rkfc-progress { top: 46px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rkfc, .rkfc__btn, .rkfc-tab { transition: none; animation: none; }
+	.rkfc.is-nudge .rkfc__card, .rkfc.is-nudge .rkfc__btn--1, .rkfc.is-live .rkfc__dot { animation: none; }
+}
+@media print {
+	.rkfc, .rkfc-tab, #rkfc-progress { display: none !important; }
+}

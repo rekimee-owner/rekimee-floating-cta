@@ -1,0 +1,27 @@
+.rkfc-admin .rkfc-preview-wrap { position: sticky; top: 32px; z-index: 10; display: flex; flex-wrap: wrap; gap: 16px; background: #f0f0f1; padding: 8px 0 12px; }
+.rkfc-admin .rkfc-preview-col { flex: 0 0 auto; }
+.rkfc-admin .rkfc-preview-label { margin: 0 0 6px; font-weight: 600; }
+.rkfc-admin .rkfc-preview-stage {
+	position: relative;
+	height: 300px;
+	overflow: hidden;
+	border: 1px solid #c3c4c7;
+	background-color: #fff;
+	background-image: repeating-linear-gradient(#fff 0 18px, #ececee 18px 26px, #fff 26px 34px);
+	background-size: 100% 34px;
+	background-clip: content-box;
+	padding: 24px 28px 0;
+}
+.rkfc-admin .rkfc-preview-pc { width: 680px; max-width: calc(100vw - 220px); }
+.rkfc-admin .rkfc-preview-sp { width: 360px; border-radius: 22px; padding: 24px 16px 0; }
+.rkfc-admin .rkfc-preview-stage .rkfc { position: absolute; transform: none; opacity: 1; bottom: 16px; }
+.rkfc-admin .rkfc-preview-stage .rkfc.rkfc--sp { bottom: 10px; }
+.rkfc-admin .rkfc-preview-stage .rkfc--t-consult.rkfc--sp,
+.rkfc-admin .rkfc-preview-stage .rkfc--t-dock.rkfc--sp { bottom: 0; }
+.rkfc-admin .rkfc-preview-stage .rkfc--pc-right:not(.rkfc--sp),
+.rkfc-admin .rkfc-preview-stage .rkfc--pc-left:not(.rkfc--sp) { width: 340px; }
+.rkfc-admin .rkfc-inline { display: inline-block; margin-right: 16px; }
+.rkfc-admin .rkfc-avatar-thumb { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; vertical-align: middle; margin-right: 12px; }
+.rkfc-admin .rkfc-avatar-thumb[hidden] { display: none; }
+.rkfc-admin .rkfc-rules { max-width: 1100px; margin-bottom: 24px; }
+.rkfc-admin .rkfc-rules td { vertical-align: top; }
