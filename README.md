@@ -82,9 +82,9 @@ add_filter( 'rkfc_should_display', function ( $show ) {
 } );
 ```
 
-## 脆弱性の報告
+## お問い合わせについて
 
-公開の Issue ではなく、GitHub の「Security > Report a vulnerability」からお知らせください。
+このリポジトリはソースコードの公開を目的としています。Issue・プルリクエスト・個別のお問い合わせは受け付けていません。
 
 ## ライセンス
 
